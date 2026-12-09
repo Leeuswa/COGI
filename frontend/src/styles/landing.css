@@ -14,7 +14,13 @@
               -14px 0 0 var(--white), 56px 0 0 var(--white), 14px -28px 0 var(--white), 28px -28px 0 var(--white);
   opacity: .9; animation: drift linear infinite;
 }
-@keyframes drift { from { transform: translateX(-140px); } to { transform: translateX(calc(100vw + 140px)); } }
+/* 배율(--lp-z)로 축소한 화면에서는 transform도 같이 줄어든다. 100vw만큼 옮기면
+   실제로는 100vw × 배율만 가서 구름이 오른쪽 끝에 닿기 전에 되돌아간다 —
+   화면마다 구름이 보였다 안 보였다 하는 원인이었다. 배율로 나눠 거리를 되돌린다 */
+@keyframes drift {
+  from { transform: translateX(calc(-140px / var(--lp-z, 1))); }
+  to   { transform: translateX(calc((100vw + 140px) / var(--lp-z, 1))); }
+}
 .hero-copy { position: relative; z-index: 2; }
 .hero-copy .lv {
   display: inline-block; font-family: 'Silkscreen', monospace; font-size: 12px;
@@ -388,7 +394,11 @@ footer.ft {
     height: 14px; width: 14px; background: var(--white);
     box-shadow: 14px -14px 0 var(--white), 28px -14px 0 var(--white), 42px -14px 0 var(--white),
                 -14px 0 0 var(--white), 56px 0 0 var(--white), 14px -28px 0 var(--white), 28px -28px 0 var(--white);
-    opacity: .85; animation: drift linear infinite;
+    opacity: .85;
+    /* shorthand(animation: drift linear infinite)를 쓰면 animation-duration이 0s로 리셋된다.
+       이 선택자가 아래 duration 규칙(.lp > *::before)보다 특이도가 높아서 0s가 이겨,
+       review·pet-sec·plan 화면의 구름이 아예 안 움직였다. longhand로 나눠 duration을 비워 둔다 */
+    animation-name: drift; animation-timing-function: linear; animation-iteration-count: infinite;
   }
   .lp > *::before { top: 12%; animation-duration: 61s; }
   .lp > *::after { top: 72%; animation-duration: 74s; animation-delay: -28s; }
