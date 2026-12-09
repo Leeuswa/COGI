@@ -21,7 +21,7 @@ public class AiSkillRecommendation {
     private Long userId;
 
     // length를 안 주면 @Lob이 tinytext(255B)로 매핑돼 답변 몇 줄에 Data too long이 난다.
-    // 퀴즈 explain에서 똑같이 당한 적 있다 (HANDOFF 6절)
+    // 퀴즈 explain에서 똑같이 당한 적 있다
     @Lob
     @Column(nullable = false, length = 65535)
     private String inputText; // 사용자가 적은 약점/요구사항 원문

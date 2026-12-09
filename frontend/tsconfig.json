@@ -11,7 +11,7 @@
     "isolatedModules": true,
     "noEmit": true,
 
-    /* ponytail: JS→TS 이행 1단계라 strict는 끔.
+    /* JS→TS 이행 1단계라 strict는 끔.
        파일 전체가 TS로 컴파일되는 것부터 보장하고,
        타입을 점진적으로 붙인 뒤 strict: true로 올리는 게 업그레이드 경로 */
     "strict": false,

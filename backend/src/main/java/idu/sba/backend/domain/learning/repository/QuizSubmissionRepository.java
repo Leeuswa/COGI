@@ -23,6 +23,6 @@ public interface QuizSubmissionRepository extends JpaRepository<QuizSubmission, 
     List<QuizSubmission> findByUserIdAndSubmittedAtGreaterThanEqual(Long userId, LocalDateTime from);
 
     // 전체 총 학습일 — 위와 같은 이유로 distinct date를 DB에 맡기지 않고 다 읽어 서비스에서 접는다.
-    // ponytail: 한 사람의 퀴즈 제출 전량이라 지금은 작다. 수만 건이 되면 count(distinct date) 쿼리로 바꾼다
+    // 한 사람의 퀴즈 제출 전량이라 지금은 작다. 수만 건이 되면 count(distinct date) 쿼리로 바꾼다
     List<QuizSubmission> findByUserId(Long userId);
 }
