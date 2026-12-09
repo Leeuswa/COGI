@@ -324,7 +324,7 @@ export const decideResolveRequest = (issueId, approve) =>
 // 리뷰 내보내기(MD/PDF/Notion)는 전부 프론트에서 처리 → 별도 export API 없음 (PrDetail.tsx)
 
 // API-038 GET /api/prs/{prId}/preview — 프론트엔드 변경 실시간 미리보기 (FR-47~49)
-// ponytail: 명세상 [불확실]·MVP 제외 후보라 404 응답(미지원 사유)만 다루는 스텁. WebContainer 붙일 때 확장
+// 명세상 [불확실]·MVP 제외 후보라 404 응답(미지원 사유)만 다루는 스텁. WebContainer 붙일 때 확장
 
 // 스튜디오 'PR 가져오기' 피커 1단계 — 레포의 열린 PR 목록(GitHub 실시간 조회)
 export const getRepoPrs = (repoId) =>

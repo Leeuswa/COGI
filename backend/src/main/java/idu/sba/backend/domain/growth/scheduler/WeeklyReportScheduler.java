@@ -17,7 +17,7 @@ public class WeeklyReportScheduler {
     // 매주 월요일 09:00 (KST) — 지난주 성장 리포트 저장 + 메일 발송
     @Scheduled(cron = "0 0 9 ? * MON", zone = "Asia/Seoul")
     public void sendWeeklyReports() {
-        // ponytail: 유저 수 적어 findAll. 많아지면 페이징/배치로.
+        // 유저 수 적어 findAll. 많아지면 페이징/배치로.
         for (User u : userRepository.findAll()) {
             try {
                 sender.sendFor(u.getId());

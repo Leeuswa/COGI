@@ -59,7 +59,7 @@ public class ProviderUsageClient {
 
     // 벤더 Admin API는 rate limit이 빡빡한데, 화면 한 번 열면 (토큰+비용)×2벤더로 최대 ~96콜을 때린다.
     // 관리자가 새로고침 몇 번 하면 429로 막히므로, 같은 (from,to) 결과를 잠깐 재사용한다.
-    // ponytail: 인메모리 단일 컨테이너 캐시. 여러 인스턴스로 뜨거나 실시간성이 필요하면 Redis로 승격.
+    // 인메모리 단일 컨테이너 캐시. 여러 인스턴스로 뜨거나 실시간성이 필요하면 Redis로 승격.
     private static final Duration CACHE_TTL = Duration.ofMinutes(10);
     private static final int CACHE_MAX_ENTRIES = 64;  // 관리자가 스크립트로 범위를 무한정 바꿔도 무한 증가 방지
     private final Map<String, Cached> cache = new java.util.concurrent.ConcurrentHashMap<>();
