@@ -10,6 +10,7 @@ import { useState } from 'react';
 import { Link, useNavigate, useLocation, useSearchParams } from 'react-router-dom';
 import * as api from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
+import DemoLoginButtons from '../../components/DemoLoginButtons';
 
 export default function Login() {
   const { signIn } = useAuth();
@@ -55,7 +56,7 @@ export default function Login() {
     } catch (ex) {
       setErr(ex.status === 423
         ? '5회 이상 실패로 계정이 잠겼어요. 비밀번호 찾기로 잠금을 풀 수 있습니다.'
-        : '아이디 또는 비밀번호가 맞지 않아요.\n(테스트 계정: user@a.a · admin@a.a / 비밀번호 1234)');
+        : '아이디 또는 비밀번호가 맞지 않아요.');
     } finally {
       setBusy(false);
     }
@@ -80,6 +81,7 @@ export default function Login() {
           <button className="sns-btn kakao" onClick={() => social('kakao')}>
             카카오톡으로 계속하기
           </button>
+          <DemoLoginButtons onError={setErr} />
         </div>
 
         <div className="divider">OR EMAIL</div>
@@ -87,7 +89,7 @@ export default function Login() {
         <form className="form" onSubmit={submit}>
           <div>
             <label>아이디 (또는 이메일)</label>
-            <input type="text" value={email} placeholder="테스트: user@a.a · admin@a.a / 비밀번호: 1234" onChange={(e) => setEmail(e.target.value)} required autoComplete="username" />
+            <input type="text" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" />
           </div>
           <div>
             <label>비밀번호</label>
