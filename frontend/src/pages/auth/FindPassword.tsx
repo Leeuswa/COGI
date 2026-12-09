@@ -75,7 +75,7 @@ export default function FindPassword() {
       nav('/login', { state: { notice: '비밀번호가 재설정됐어요. 새 비밀번호로 로그인하세요.' } });
     } catch (ex) {
       // 재설정 토큰이 만료(410)/사용됨/무효면 저장을 다시 눌러도 소용없다 — 이메일부터 다시 밟게 되돌린다.
-      // ponytail: 코드 필드가 없어 메시지 매칭으로 판별. 세 문구 모두 "재설정 토큰"을 포함(만료/무효/사용됨).
+      // 코드 필드가 없어 메시지 매칭으로 판별. 세 문구 모두 "재설정 토큰"을 포함(만료/무효/사용됨).
       if (ex.status === 410 || /재설정 토큰/.test(ex.message || '')) {
         setCode(''); setResetToken(null); setPw(''); setPw2('');
         setStep(1);
